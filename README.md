@@ -156,6 +156,7 @@ End-to-end IAM implementation on Active Directory covering structured provisioni
 ![Splunk](https://img.shields.io/badge/-Splunk%20Core%20Certified-000000?style=for-the-badge&logo=splunk&logoColor=white)
 [![Azure Fundamentals](https://img.shields.io/badge/-Azure%20Fundamentals%20(AZ--900)-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/certifications/exams/az-900)
 [![Azure Administrator Associate](https://img.shields.io/badge/-Azure%20Administrator%20Associate%20(AZ--104)-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/certifications/exams/az-104)
+[![Microsoft Identity and Access Administrator](https://img.shields.io/badge/-Identity%20%26%20Access%20Administrator%20(SC--300)-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://learn.microsoft.com/certifications/exams/sc-300)
 
 </div>
 
