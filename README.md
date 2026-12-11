@@ -2,7 +2,7 @@
   
 # 👋 Welcome!
 
-<p><strong>🖥️ Systems Administrator | 🏗️ Infrastructure | ⚙️ Automation | ☁️ Cloud & Security | 🐧 Linux</strong></p>
+<p><strong>🖥️ Systems Administrator | ☁️ Azure & Identity | ⚙️ Automation | 🛡️ Security | 🐧 Linux</strong></p>
 
 [![Email](https://img.shields.io/badge/Email-slycyber7@gmail.com-red?style=for-the-badge&logo=gmail&logoColor=white)](mailto:slycyber7@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/emsly-s-482794196/)
@@ -14,19 +14,18 @@
 
 ## 🚀 About Me
 
-> Hi, I'm Emsly, a Systems Administrator with 3+ years of experience supporting enterprise infrastructure, Microsoft technologies, and cloud environments.
+> Hi, I'm Emsly, a Systems Administrator with 4+ years of experience, focused on cloud and IAM engineering.
 >
-> I build enterprise-style projects focused on infrastructure automation, identity management, cloud services, and security operations to solve real operational challenges.
+> I build enterprise-style projects that solve real operational problems, and I document each one in a technical write-up.
 >
-> My work combines Windows Server, Active Directory, Microsoft Graph, Azure, Terraform, PowerShell, Python, Splunk, and Wazuh, with every implementation documented through technical write-ups.
+> My work combines Windows Server, Active Directory, Microsoft Graph, Azure, Terraform, PowerShell, Python, Splunk, and Wazuh.
 
 ### At a Glance
 
-🎯 **Open To:** Infrastructure, Cloud, Automation, and Security roles
+🎯 **Open To:** Cloud Engineering, Identity & Access Management, Automation, and Security roles
 
-⚡ **Core Strengths:** Systems Administration, Infrastructure Automation, Cloud Technologies, Security Operations
+⚡ **Core Strengths:** Azure, Identity & Access Management, Infrastructure Automation, Systems Administration, Security Operations
 
-📈 **Career Path:** Help Desk → Systems Administrator → Infrastructure & Automation
 
 ### 💪 What Sets Me Apart
 
@@ -151,6 +150,7 @@ End-to-end IAM implementation on Active Directory covering structured provisioni
 
 <div align="center">
 
+[![Azure Solutions Architect Expert](https://img.shields.io/badge/-Azure%20Solutions%20Architect%20Expert%20(AZ--305)-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/certifications/exams/az-305)
 ![CompTIA Security+](https://img.shields.io/badge/-Security%2B-FF0000?style=for-the-badge&logo=comptia&logoColor=white)
 ![CompTIA Network+](https://img.shields.io/badge/-Network%2B-007ACC?style=for-the-badge&logo=comptia&logoColor=white)
 ![Splunk](https://img.shields.io/badge/-Splunk%20Core%20Certified-000000?style=for-the-badge&logo=splunk&logoColor=white)
