@@ -626,6 +626,16 @@
 
         .cert-status { color: var(--text-dim); font-size: 0.85rem; }
 
+        /* Supporting certs: smaller cards under the main three */
+        .cert-grid-small {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .cert-grid-small .cert-card { padding: 0.9rem 1rem; border-radius: 12px; }
+        .cert-grid-small .cert-name { font-size: 0.88rem; margin-bottom: 0.2rem; }
+        .cert-grid-small .cert-status { font-size: 0.75rem; }
+
         /* ── FADE IN ── */
         .fade-in {
             opacity: 0;
@@ -1212,6 +1222,8 @@
                             <div class="cert-name">Microsoft Azure Administrator (AZ-104)</div>
                             <div class="cert-status">Certified: August 2026</div>
                         </article>
+                    </div>
+                    <div class="cert-grid cert-grid-small">
                         <article class="cert-card">
                             <div class="cert-name">CompTIA Security+</div>
                             <div class="cert-status">Certified: September 2024</div>
@@ -1223,6 +1235,10 @@
                         <article class="cert-card">
                             <div class="cert-name">Splunk Core Certified User</div>
                             <div class="cert-status">Certified: November 2024</div>
+                        </article>
+                        <article class="cert-card">
+                            <div class="cert-name">Microsoft Azure Fundamentals (AZ-900)</div>
+                            <div class="cert-status">Certified: 2025</div>
                         </article>                        
                     </div>
                 </div>
