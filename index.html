@@ -825,9 +825,9 @@
                       ============================================================ -->
                     <div class="role-badges" role="list">
                         <span class="role-badge" role="listitem">🖥️ Systems Administrator</span>
-                        <span class="role-badge" role="listitem">🏗️ Infrastructure &amp; Automation</span>
                         <span class="role-badge" role="listitem">☁️ Azure &amp; Microsoft 365</span>
                         <span class="role-badge" role="listitem">🔐 Identity &amp; Access Management</span>
+                        <span class="role-badge" role="listitem">🏗️ Infrastructure &amp; Automation</span>
                     </div>
                             
                     <!-- ============================================================
@@ -1078,8 +1078,8 @@
                             <span class="command"> whoami</span>
                         </div>        
                         <div class="terminal-line terminal-output"
-                             data-text="🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | ⚙️ Automation | 🛡️ Security Operations | 🐧 Linux">
-                            🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | ⚙️ Automation | 🛡️ Security Operations | 🐧 Linux
+                             data-text="🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | 🛡️ Security Operations | 🐧 Linux | ⚙️ Automation">
+                            🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | 🛡️ Security Operations | 🐧 Linux | ⚙️ Automation
                         </div>           
                         <div class="terminal-line terminal-output"
                              data-text="4+ years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.">
@@ -1102,8 +1102,8 @@
                             <span class="command"> ls skills/</span>
                         </div>            
                         <div class="terminal-line terminal-output"
-                             data-text="identity-access/  azure-cloud/  automation/  infrastructure/  security-operations/  compliance/">
-                            identity-access/  azure-cloud/  automation/  infrastructure/  security-operations/  compliance/
+                             data-text="identity-access/  azure-cloud/  security-operations/  compliance/  automation/  infrastructure/">
+                            identity-access/  azure-cloud/  security-operations/  compliance/  automation/  infrastructure/
                         </div>
                         <div class="terminal-line">
                             <span class="prompt">emsly@slytech:~$</span>
@@ -1158,6 +1158,25 @@
                         </div>
                     </div>
                     <div class="tech-group">
+                        <h3 class="group-title" id="skills-security-operations">Security Operations</h3>
+                        <div class="tech-list" role="list" aria-labelledby="skills-security-operations">
+                            <div class="tech-item" role="listitem">Microsoft Sentinel</div>
+                            <div class="tech-item" role="listitem">Defender for Endpoint</div>
+                            <div class="tech-item" role="listitem">Barracuda Email Protection</div>
+                            <div class="tech-item" role="listitem">Splunk</div>
+                            <div class="tech-item" role="listitem">KQL</div>
+                            <div class="tech-item" role="listitem">MITRE ATT&amp;CK</div>
+                            <div class="tech-item" role="listitem">Nessus</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="group-title" id="skills-compliance">Compliance</h3>
+                        <div class="tech-list" role="list" aria-labelledby="skills-compliance">
+                            <div class="tech-item" role="listitem">NIST CSF 2.0</div>
+                            <div class="tech-item" role="listitem">NIST SP 800-171</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
                         <h3 class="group-title" id="skills-automation">Automation</h3>
                         <div class="tech-list" role="list" aria-labelledby="skills-automation">
                             <div class="tech-item" role="listitem">Terraform</div>
@@ -1180,25 +1199,6 @@
                             <div class="tech-item" role="listitem">SonicWall</div>
                             <div class="tech-item" role="listitem">Datto RMM</div>
                             <div class="tech-item" role="listitem">Autotask &amp; IT Glue</div>
-                        </div>
-                    </div>
-                    <div class="tech-group">
-                        <h3 class="group-title" id="skills-security-operations">Security Operations</h3>
-                        <div class="tech-list" role="list" aria-labelledby="skills-security-operations">
-                            <div class="tech-item" role="listitem">Microsoft Sentinel</div>
-                            <div class="tech-item" role="listitem">Defender for Endpoint</div>
-                            <div class="tech-item" role="listitem">Barracuda Email Protection</div>
-                            <div class="tech-item" role="listitem">Splunk</div>
-                            <div class="tech-item" role="listitem">KQL</div>
-                            <div class="tech-item" role="listitem">MITRE ATT&amp;CK</div>
-                            <div class="tech-item" role="listitem">Nessus</div>
-                        </div>
-                    </div>
-                    <div class="tech-group">
-                        <h3 class="group-title" id="skills-compliance">Compliance</h3>
-                        <div class="tech-list" role="list" aria-labelledby="skills-compliance">
-                            <div class="tech-item" role="listitem">NIST CSF 2.0</div>
-                            <div class="tech-item" role="listitem">NIST SP 800-171</div>
                         </div>
                     </div>
                     </div>
@@ -1387,7 +1387,7 @@
 
         // Typing Effect
         const subtitle = document.querySelector('.typing-effect');
-        const subtitleText = 'Systems Administrator | Azure & Identity | Automation | Security';
+        const subtitleText = 'Systems Administrator | Azure & Identity | Security | Automation';
         let si = 0;
         
         function typeWriter() {
