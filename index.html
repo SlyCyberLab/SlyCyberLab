@@ -496,30 +496,62 @@
 
         .project-card:hover .card-footer { color: var(--primary); }
 
+        /* ── MORE LABS: compact list under the project cards ── */
+        .group-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .more-labs-title { margin: 2.5rem 0 0.5rem; }
+        .lab-list { list-style: none; }
+
+        .lab-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .lab-name { font-weight: 600; font-size: 0.95rem; }
+        .lab-desc { color: var(--text-dim); font-size: 0.82rem; margin-top: 0.2rem; }
+        .lab-links { display: flex; gap: 1.25rem; }
+
+        .lab-links a {
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.3rem 0;
+            text-decoration: none;
+        }
+
+        .lab-links a:hover { text-decoration: underline; }
+
         /* ── TECH STACK ── */
-        .tech-grid {
+        .tech-groups {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 1rem;
-            margin-top: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
         }
 
         .tech-item {
             background: rgba(0, 102, 255, 0.1);
             border: 1px solid rgba(0, 102, 255, 0.3);
-            border-radius: 12px;
-            padding: 1.25rem 1rem;
-            text-align: center;
-            transition: all 0.3s;
+            border-radius: 8px;
+            padding: 0.4rem 0.75rem;
             font-weight: 600;
-            font-size: 0.88rem;
-        }
-
-        .tech-item:hover {
-            background: rgba(0, 102, 255, 0.2);
-            transform: translateY(-6px);
-            border-color: var(--secondary);
-            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.2);
+            font-size: 0.8rem;
         }
 
         /* ── TERMINAL ── */
@@ -593,6 +625,16 @@
         }
 
         .cert-status { color: var(--text-dim); font-size: 0.85rem; }
+
+        /* Supporting certs: smaller cards under the main three */
+        .cert-grid-small {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .cert-grid-small .cert-card { padding: 0.9rem 1rem; border-radius: 12px; }
+        .cert-grid-small .cert-name { font-size: 0.88rem; margin-bottom: 0.2rem; }
+        .cert-grid-small .cert-status { font-size: 0.75rem; }
 
         /* ── FADE IN ── */
         .fade-in {
@@ -783,9 +825,9 @@
                       ============================================================ -->
                     <div class="role-badges" role="list">
                         <span class="role-badge" role="listitem">🖥️ Systems Administrator</span>
-                        <span class="role-badge" role="listitem">🏗️ Infrastructure &amp; Automation</span>
                         <span class="role-badge" role="listitem">☁️ Azure &amp; Microsoft 365</span>
                         <span class="role-badge" role="listitem">🔐 Identity &amp; Access Management</span>
+                        <span class="role-badge" role="listitem">🏗️ Infrastructure &amp; Automation</span>
                     </div>
                             
                     <!-- ============================================================
@@ -841,7 +883,7 @@
                             </div>
                             <div class="card-body">
                                 <h3 class="card-title">Identity Governance Portal</h3>
-                                <p class="card-desc">Read-only identity governance and drift monitoring portal on Microsoft Graph. Weekly PowerShell snapshots feed a Fluent-styled dashboard with an AI Copilot powered by Claude. Surfaces disabled licensed accounts, privileged access changes, and compliance controls mapped to CIS, NIST CSF, and ISO 27001.</p>
+                                <p class="card-desc">Read-only portal on Microsoft Graph that tracks identity drift week over week. Flags disabled accounts that still hold licenses, privileged access changes, and control gaps mapped to CIS, NIST CSF, and ISO 27001.</p>
                                 <div class="card-tags" aria-label="Technologies used">
                                     <span class="tech-tag">Microsoft Graph</span>
                                     <span class="tech-tag">PowerShell</span>
@@ -849,6 +891,26 @@
                                     <span class="tech-tag">Claude AI</span>
                                 </div>
                                 <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/identity-governance-portal</div>
+                            </div>
+                        </a>
+
+                        <!-- PROJECT: AZURE LANDING ZONE -->
+                        <a href="https://github.com/SlyCyberLab/azure-landing-zone" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Azure Landing Zone: view on GitHub">
+                            <div class="card-thumb">
+                                <img src="assets/images/azure-landing-zone-preview.png" alt="Azure landing zone diagram showing the self-service VM request flow and the Terraform change pipeline" loading="lazy">
+                                <div class="card-thumb-placeholder" aria-hidden="true">🏗️</div>
+                                <span class="card-thumb-badge">GITHUB</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Azure Landing Zone</h3>
+                                <p class="card-desc">Hub-and-spoke Azure foundation built only through Terraform and GitHub Actions, with OIDC login, policy guardrails, and private endpoints. The pipeline rebuilt all 35 resources in about 5 minutes.</p>
+                                <div class="card-tags" aria-label="Technologies used">
+                                    <span class="tech-tag">Terraform</span>
+                                    <span class="tech-tag">GitHub Actions</span>
+                                    <span class="tech-tag">Azure Policy</span>
+                                    <span class="tech-tag">Managed Identity</span>
+                                </div>
+                                <div class="card-footer" aria-hidden="true">↗ github.com/SlyCyberLab/azure-landing-zone</div>
                             </div>
                         </a>
 
@@ -861,7 +923,7 @@
                             </div>
                             <div class="card-body">
                                 <h3 class="card-title">Identity Lifecycle Automation</h3>
-                                <p class="card-desc">HR-driven onboarding and offboarding automation across Active Directory and Microsoft 365. PowerShell provisions AD users, syncs to Entra ID, assigns M365 licenses, and notifies managers via Graph API. Offboarding disables accounts, revokes sessions, and reclaims licenses with a full audit trail.</p>
+                                <p class="card-desc">HR-driven onboarding and offboarding across Active Directory and Microsoft 365. Creates and licenses accounts, notifies managers, and revokes sessions on exit, with a full audit trail.</p>
                                 <div class="card-tags" aria-label="Technologies used">
                                     <span class="tech-tag">PowerShell</span>
                                     <span class="tech-tag">Microsoft Graph</span>
@@ -869,6 +931,26 @@
                                     <span class="tech-tag">Active Directory</span>
                                 </div>
                                 <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/identity-automation</div>
+                            </div>
+                        </a>
+
+                        <!-- PROJECT: AZURE GOVERNANCE AND MONITORING -->
+                        <a href="https://blog.slytech.us/blog/cloud-governance-terraform-policy-workbooks/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Azure Governance and Monitoring with Terraform: read blog post">
+                            <div class="card-thumb">
+                                <img src="assets/images/azure-monitor-preview.png" alt="Azure Monitor workbook querying Entra ID audit logs from a Log Analytics workspace with KQL" loading="lazy">
+                                <div class="card-thumb-placeholder" aria-hidden="true">📈</div>
+                                <span class="card-thumb-badge">BLOG POST</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Azure Governance &amp; Monitoring with Terraform</h3>
+                                <p class="card-desc">Terraform builds the network, Azure Policy blocks untagged resources, and Entra ID logs stream to Log Analytics. KQL queries feed an Azure Monitor workbook of identity activity.</p>
+                                <div class="card-tags" aria-label="Technologies used">
+                                    <span class="tech-tag">Terraform</span>
+                                    <span class="tech-tag">Azure Monitor</span>
+                                    <span class="tech-tag">Azure Policy</span>
+                                    <span class="tech-tag">KQL</span>
+                                </div>
+                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/cloud-governance-terraform-policy-workbooks</div>
                             </div>
                         </a>
 
@@ -892,68 +974,8 @@
                             </div>
                         </a>
 
-                        <!-- PROJECT: AI TRIAGE -->
-                        <a href="https://blog.slytech.us/blog/splunk-ai-triage/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="AI-Assisted SOC Triage Tool: read blog post">
-                            <div class="card-thumb">
-                                <img src="assets/images/ai-triage-preview.png" alt="Terminal output showing AI triage report with CRITICAL brute force finding and MITRE ATT&amp;CK T1110.001 mapping" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">🤖</div>
-                                <span class="card-thumb-badge">GITHUB + BLOG</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">AI-Assisted SOC Triage Tool</h3>
-                                <p class="card-desc">Python tool combining Splunk REST API and Anthropic API. Detected four attack patterns including T1110.001 brute force and T1087 account enumeration automatically from real lab data.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">Python</span>
-                                    <span class="tech-tag">Splunk API</span>
-                                    <span class="tech-tag">Anthropic API</span>
-                                    <span class="tech-tag">MITRE ATT&amp;CK</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ github.com/SlyCyberLab/slytech-ai-labs</div>
-                            </div>
-                        </a>
-
-                        <!-- PROJECT: SPLUNK SIEM -->
-                        <a href="https://blog.slytech.us/blog/splunk-lab-1/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Splunk SIEM Engineering Lab: read blog post">
-                            <div class="card-thumb">
-                                <img src="assets/images/splunk-lab-preview.png" alt="Splunk web UI showing correlation search results with Windows Security events from dc01" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">📊</div>
-                                <span class="card-thumb-badge">BLOG POST</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Splunk SIEM Engineering Lab</h3>
-                                <p class="card-desc">3-part series: Universal Forwarder deployment, SPL correlation searches, CIM normalization, and MITRE ATT&amp;CK detection rules with Security Essentials.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">Splunk</span>
-                                    <span class="tech-tag">SPL</span>
-                                    <span class="tech-tag">Detection Engineering</span>
-                                    <span class="tech-tag">Proxmox</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/splunk-lab-1</div>
-                            </div>
-                        </a>
-
-                        <!-- PROJECT: NIST CSF -->
-                        <a href="https://blog.slytech.us/blog/compliance-lab-1/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="NIST CSF 2.0 Compliance Lab: read blog post">
-                            <div class="card-thumb">
-                                <img src="assets/images/nist-lab-preview.png" alt="OpenSCAP compliance scan results showing remediation progress from 70.9% to 78.12% on RHEL baseline" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">📋</div>
-                                <span class="card-thumb-badge">BLOG POST</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">NIST CSF 2.0 Compliance Lab</h3>
-                                <p class="card-desc">Full compliance lifecycle on Proxmox: pfSense VLAN segmentation, Wazuh SIEM, OpenSCAP remediation, GPO hardening, and live attack simulation.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">NIST CSF 2.0</span>
-                                    <span class="tech-tag">Wazuh</span>
-                                    <span class="tech-tag">OpenSCAP</span>
-                                    <span class="tech-tag">pfSense</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/compliance-lab-1</div>
-                            </div>
-                        </a>
-
                         <!-- PROJECT: AZURE SOC / SENTINEL HONEYPOT -->
-                        <a href="https://blog.slytech.us/blog/sentinel-honeypot/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Azure Sentinel Honeypot SOC Lab: read blog post">
+                        <a href="https://blog.slytech.us/blog/sentinel-honeypot/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Microsoft Sentinel Honeypot SOC Lab: read blog post">
                             <div class="card-thumb">
                                 <img src="assets/images/azure-soc-preview.png" alt="Microsoft Sentinel dashboard showing incident map with attack origins and KQL detection query results" loading="lazy">
                                 <div class="card-thumb-placeholder" aria-hidden="true">🛡️</div>
@@ -963,7 +985,7 @@
                                 <h3 class="card-title">Azure SOC Operations Center</h3>
                                 <p class="card-desc">Microsoft Sentinel with custom KQL detection queries and automated incident response. Honeypot captured 6,000+ live attack attempts mapped to MITRE ATT&amp;CK.</p>
                                 <div class="card-tags">
-                                    <span class="tech-tag">Azure Sentinel</span>
+                                    <span class="tech-tag">Microsoft Sentinel</span>
                                     <span class="tech-tag">KQL</span>
                                     <span class="tech-tag">Log Analytics</span>
                                     <span class="tech-tag">SIEM</span>
@@ -972,51 +994,65 @@
                             </div>
                         </a>
 
-                        <!-- PROJECT: WAZUH -->
-                        <a href="https://blog.slytech.us/blog/wazuh-siem-setup/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Wazuh SIEM Homelab: read blog post">
-                            <div class="card-thumb">
-                                <img src="assets/images/wazuh-lab-preview.png" alt="Wazuh Dashboard showing agent alerts and active response events" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">🔎</div>
-                                <span class="card-thumb-badge">BLOG POST</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Wazuh SIEM Homelab</h3>
-                                <p class="card-desc">Deployed Wazuh on Ubuntu with agents on Windows and Linux endpoints. Configured custom detection rules, active response, and GPO hardening on the slytech.us domain.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">Wazuh</span>
-                                    <span class="tech-tag">Proxmox</span>
-                                    <span class="tech-tag">Active Directory</span>
-                                    <span class="tech-tag">SIEM</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/wazuh-siem-setup</div>
-                            </div>
-                        </a>
-
-                        <!-- PROJECT: VULN MGMT -->
-                        <a href="https://github.com/SlyCyberLab/Vulnerability-Management-Lab" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Vulnerability Management Platform: view on GitHub">
-                            <div class="card-thumb">
-                                <img src="assets/images/vuln-lab-preview.png" alt="Tenable Nessus Professional dashboard showing vulnerability scan results with CVSS risk scoring" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">🔍</div>
-                                <span class="card-thumb-badge">GITHUB</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Vulnerability Management Platform</h3>
-                                <p class="card-desc">Tenable Nessus Professional on Azure with automated scheduling, CVSS risk scoring, and NIST and CIS framework mapping with full remediation workflow.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">Nessus</span>
-                                    <span class="tech-tag">Azure VM</span>
-                                    <span class="tech-tag">CVSS</span>
-                                    <span class="tech-tag">NIST / CIS</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ github.com/SlyCyberLab/Vulnerability-Management-Lab</div>
-                            </div>
-                        </a>
-
                     </div>
+
+                    <h3 class="group-title more-labs-title" id="more-labs">More security labs</h3>
+                    <ul class="lab-list" aria-labelledby="more-labs">
+                        <li class="lab-row">
+                            <div>
+                                <div class="lab-name">AI-Assisted SOC Triage Tool</div>
+                                <div class="lab-desc">Python, Splunk API, and Anthropic API</div>
+                            </div>
+                            <div class="lab-links">
+                                <a href="https://blog.slytech.us/blog/splunk-ai-triage/" target="_blank" rel="noopener noreferrer" aria-label="AI-Assisted SOC Triage Tool: Blog post">Blog post</a>
+                                <a href="https://github.com/SlyCyberLab/slytech-ai-labs" target="_blank" rel="noopener noreferrer" aria-label="AI-Assisted SOC Triage Tool: GitHub">GitHub</a>
+                            </div>
+                        </li>
+                        <li class="lab-row">
+                            <div>
+                                <div class="lab-name">Splunk SIEM Engineering Lab</div>
+                                <div class="lab-desc">Forwarders, SPL searches, and ATT&amp;CK detections</div>
+                            </div>
+                            <div class="lab-links">
+                                <a href="https://blog.slytech.us/blog/splunk-lab-1/" target="_blank" rel="noopener noreferrer" aria-label="Splunk SIEM Engineering Lab: Part 1">Part 1</a>
+                                <a href="https://blog.slytech.us/blog/splunk-lab-2/" target="_blank" rel="noopener noreferrer" aria-label="Splunk SIEM Engineering Lab: Part 2">Part 2</a>
+                                <a href="https://blog.slytech.us/blog/splunk-lab-3/" target="_blank" rel="noopener noreferrer" aria-label="Splunk SIEM Engineering Lab: Part 3">Part 3</a>
+                            </div>
+                        </li>
+                        <li class="lab-row">
+                            <div>
+                                <div class="lab-name">NIST CSF 2.0 Compliance Lab</div>
+                                <div class="lab-desc">pfSense, Wazuh, OpenSCAP, and GPO hardening</div>
+                            </div>
+                            <div class="lab-links">
+                                <a href="https://blog.slytech.us/blog/compliance-lab-1/" target="_blank" rel="noopener noreferrer" aria-label="NIST CSF 2.0 Compliance Lab: Part 1">Part 1</a>
+                                <a href="https://blog.slytech.us/blog/compliance-lab-2/" target="_blank" rel="noopener noreferrer" aria-label="NIST CSF 2.0 Compliance Lab: Part 2">Part 2</a>
+                                <a href="https://blog.slytech.us/blog/compliance-lab-3/" target="_blank" rel="noopener noreferrer" aria-label="NIST CSF 2.0 Compliance Lab: Part 3">Part 3</a>
+                            </div>
+                        </li>
+                        <li class="lab-row">
+                            <div>
+                                <div class="lab-name">Vulnerability Management Platform</div>
+                                <div class="lab-desc">Nessus on Azure with CVSS risk scoring</div>
+                            </div>
+                            <div class="lab-links">
+                                <a href="https://github.com/SlyCyberLab/Vulnerability-Management-Lab" target="_blank" rel="noopener noreferrer" aria-label="Vulnerability Management Platform: GitHub">GitHub</a>
+                            </div>
+                        </li>
+                        <li class="lab-row">
+                            <div>
+                                <div class="lab-name">Wazuh SIEM Homelab</div>
+                                <div class="lab-desc">Custom detection rules and active response</div>
+                            </div>
+                            <div class="lab-links">
+                                <a href="https://blog.slytech.us/blog/wazuh-siem-setup/" target="_blank" rel="noopener noreferrer" aria-label="Wazuh SIEM Homelab: Blog post">Blog post</a>
+                            </div>
+                        </li>
+                    </ul>
 
                     <div style="text-align: center; margin-top: 2.5rem;">
                         <p style="color: var(--text-dim); margin-bottom: 1.25rem; font-size: 0.95rem;">
-                            All projects documented with build notes, troubleshooting, and real lab data at blog.slytech.us
+                            Projects documented with build notes, troubleshooting, and real lab data on GitHub and blog.slytech.us
                         </p>
                         <div style="display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap;">
                             <a href="https://github.com/SlyCyberLab?tab=repositories" class="cta-btn cta-secondary" target="_blank" rel="noopener noreferrer">GitHub Repos →</a>
@@ -1042,13 +1078,17 @@
                             <span class="command"> whoami</span>
                         </div>        
                         <div class="terminal-line terminal-output"
-                             data-text="🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | ⚙️ Automation | 🛡️ Security Operations | 🐧 Linux">
-                            🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | ⚙️ Automation | 🛡️ Security Operations | 🐧 Linux
+                             data-text="🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | 🛡️ Security Operations | 🐧 Linux | ⚙️ Automation">
+                            🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | 🛡️ Security Operations | 🐧 Linux | ⚙️ Automation
                         </div>           
                         <div class="terminal-line terminal-output"
-                             data-text="Four years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.">
-                            Four years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.
+                             data-text="4+ years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.">
+                            4+ years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.
                         </div>        
+                        <div class="terminal-line terminal-output"
+                             data-text="Currently working at a managed service provider (MSP), supporting identity, Microsoft 365, and network security for client environments.">
+                            Currently working at a managed service provider (MSP), supporting identity, Microsoft 365, and network security for client environments.
+                        </div>
                         <div class="terminal-line">
                             <span class="prompt">emsly@slytech:~$</span>
                             <span class="command"> cat mission.txt</span>
@@ -1062,8 +1102,8 @@
                             <span class="command"> ls skills/</span>
                         </div>            
                         <div class="terminal-line terminal-output"
-                             data-text="identity-access/  azure-cloud/  automation/  infrastructure/  security-operations/  compliance/">
-                            identity-access/  azure-cloud/  automation/  infrastructure/  security-operations/  compliance/
+                             data-text="identity-access/  azure-cloud/  security-operations/  compliance/  automation/  infrastructure/">
+                            identity-access/  azure-cloud/  security-operations/  compliance/  automation/  infrastructure/
                         </div>
                         <div class="terminal-line">
                             <span class="prompt">emsly@slytech:~$</span>
@@ -1092,47 +1132,75 @@
                         <h2 id="arsenal-heading">🛠️ Arsenal</h2>
                     </div>
             
-                    <div class="tech-grid" role="list" aria-label="Technologies and tools">
-            
-                        <!-- Infrastructure & Systems Administration -->
-                        <div class="tech-item" role="listitem">Windows Server</div>
-                        <div class="tech-item" role="listitem">Active Directory</div>
-                        <div class="tech-item" role="listitem">Linux</div>
-                        <div class="tech-item" role="listitem">Proxmox</div>
-                        <div class="tech-item" role="listitem">Docker</div>
-                        <div class="tech-item" role="listitem">pfSense</div>
-            
-                        <!-- Cloud & Microsoft Platform -->
-                        <div class="tech-item" role="listitem">Azure</div>
-                        <div class="tech-item" role="listitem">Microsoft 365</div>
-                        <div class="tech-item" role="listitem">Microsoft Entra ID</div>
-                        <div class="tech-item" role="listitem">Microsoft Intune</div>
-                        <div class="tech-item" role="listitem">Microsoft Graph API</div>
-                        <div class="tech-item" role="listitem">Conditional Access</div>
-            
-                        <!-- Security Operations -->
-                        <div class="tech-item" role="listitem">Microsoft Sentinel</div>
-                        <div class="tech-item" role="listitem">Defender for Endpoint</div>
-                        <div class="tech-item" role="listitem">Splunk</div>
-                        <div class="tech-item" role="listitem">KQL</div>
-                        <div class="tech-item" role="listitem">MITRE ATT&amp;CK</div>
-                        <div class="tech-item" role="listitem">Nessus</div>
-            
-                        <!-- Identity & Governance -->
-                        <div class="tech-item" role="listitem">Identity Governance</div>
-                        <div class="tech-item" role="listitem">Identity Lifecycle</div>
-                        <div class="tech-item" role="listitem">Access Reviews</div>
-            
-                        <!-- Automation & Development -->
-                        <div class="tech-item" role="listitem">PowerShell</div>
-                        <div class="tech-item" role="listitem">Python</div>
-                        <div class="tech-item" role="listitem">Bash</div>
-                        <div class="tech-item" role="listitem">REST APIs</div>
-            
-                        <!-- Compliance -->
-                        <div class="tech-item" role="listitem">NIST CSF 2.0</div>
-                        <div class="tech-item" role="listitem">NIST SP 800-171</div>
-                                    
+                    <!-- Groups match the ls skills/ line in the About terminal -->
+                    <div class="tech-groups">
+                    <div class="tech-group">
+                        <h3 class="group-title" id="skills-identity-access">Identity &amp; Access</h3>
+                        <div class="tech-list" role="list" aria-labelledby="skills-identity-access">
+                            <div class="tech-item" role="listitem">Microsoft Entra ID</div>
+                            <div class="tech-item" role="listitem">Active Directory</div>
+                            <div class="tech-item" role="listitem">Conditional Access</div>
+                            <div class="tech-item" role="listitem">Duo MFA</div>
+                            <div class="tech-item" role="listitem">Identity Governance</div>
+                            <div class="tech-item" role="listitem">Identity Lifecycle</div>
+                            <div class="tech-item" role="listitem">Access Reviews</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="group-title" id="skills-azure-cloud">Azure &amp; Cloud</h3>
+                        <div class="tech-list" role="list" aria-labelledby="skills-azure-cloud">
+                            <div class="tech-item" role="listitem">Azure</div>
+                            <div class="tech-item" role="listitem">Microsoft 365</div>
+                            <div class="tech-item" role="listitem">Exchange Online</div>
+                            <div class="tech-item" role="listitem">Microsoft Intune</div>
+                            <div class="tech-item" role="listitem">Azure Policy</div>
+                            <div class="tech-item" role="listitem">Azure Monitor</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="group-title" id="skills-security-operations">Security Operations</h3>
+                        <div class="tech-list" role="list" aria-labelledby="skills-security-operations">
+                            <div class="tech-item" role="listitem">Microsoft Sentinel</div>
+                            <div class="tech-item" role="listitem">Defender for Endpoint</div>
+                            <div class="tech-item" role="listitem">Barracuda Email Protection</div>
+                            <div class="tech-item" role="listitem">Splunk</div>
+                            <div class="tech-item" role="listitem">KQL</div>
+                            <div class="tech-item" role="listitem">MITRE ATT&amp;CK</div>
+                            <div class="tech-item" role="listitem">Nessus</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="group-title" id="skills-compliance">Compliance</h3>
+                        <div class="tech-list" role="list" aria-labelledby="skills-compliance">
+                            <div class="tech-item" role="listitem">NIST CSF 2.0</div>
+                            <div class="tech-item" role="listitem">NIST SP 800-171</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="group-title" id="skills-automation">Automation</h3>
+                        <div class="tech-list" role="list" aria-labelledby="skills-automation">
+                            <div class="tech-item" role="listitem">Terraform</div>
+                            <div class="tech-item" role="listitem">PowerShell</div>
+                            <div class="tech-item" role="listitem">Python</div>
+                            <div class="tech-item" role="listitem">Bash</div>
+                            <div class="tech-item" role="listitem">GitHub Actions</div>
+                            <div class="tech-item" role="listitem">Microsoft Graph API</div>
+                            <div class="tech-item" role="listitem">REST APIs</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="group-title" id="skills-infrastructure">Infrastructure</h3>
+                        <div class="tech-list" role="list" aria-labelledby="skills-infrastructure">
+                            <div class="tech-item" role="listitem">Windows Server</div>
+                            <div class="tech-item" role="listitem">Linux</div>
+                            <div class="tech-item" role="listitem">Proxmox</div>
+                            <div class="tech-item" role="listitem">Docker</div>
+                            <div class="tech-item" role="listitem">pfSense</div>
+                            <div class="tech-item" role="listitem">SonicWall</div>
+                            <div class="tech-item" role="listitem">Datto RMM</div>
+                            <div class="tech-item" role="listitem">Autotask &amp; IT Glue</div>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </section>
@@ -1153,6 +1221,16 @@
                             <div class="cert-status">Certified: December 2026</div>
                         </article>
                         <article class="cert-card">
+                            <div class="cert-name">Microsoft Identity and Access Administrator (SC-300)</div>
+                            <div class="cert-status">Certified: August 2026</div>
+                        </article>
+                        <article class="cert-card">
+                            <div class="cert-name">Microsoft Azure Administrator (AZ-104)</div>
+                            <div class="cert-status">Certified: August 2026</div>
+                        </article>
+                    </div>
+                    <div class="cert-grid cert-grid-small">
+                        <article class="cert-card">
                             <div class="cert-name">CompTIA Security+</div>
                             <div class="cert-status">Certified: September 2024</div>
                         </article>
@@ -1167,14 +1245,6 @@
                         <article class="cert-card">
                             <div class="cert-name">Microsoft Azure Fundamentals (AZ-900)</div>
                             <div class="cert-status">Certified: 2025</div>
-                        </article>
-                        <article class="cert-card">
-                            <div class="cert-name">Microsoft Azure Administrator (AZ-104)</div>
-                            <div class="cert-status">Certified: August 2026</div>
-                        </article>
-                        <article class="cert-card">
-                            <div class="cert-name">Microsoft Identity and Access Administrator (SC-300)</div>
-                            <div class="cert-status">Certified: August 2026</div>
                         </article>                        
                     </div>
                 </div>
@@ -1317,7 +1387,7 @@
 
         // Typing Effect
         const subtitle = document.querySelector('.typing-effect');
-        const subtitleText = 'Systems Administrator | Azure & Identity | Automation | Security';
+        const subtitleText = 'Systems Administrator | Azure & Identity | Security | Automation';
         let si = 0;
         
         function typeWriter() {
