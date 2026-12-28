@@ -496,12 +496,36 @@
 
         .project-card:hover .card-footer { color: var(--primary); }
 
+        /* Cards with several links: the title link covers the card,
+           and the footer links sit above it. */
+        article.project-card { position: relative; }
+        .card-main-link { color: inherit; text-decoration: none; }
+        .card-main-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+        .card-links { gap: 1.25rem; }
+        .card-links a {
+            position: relative;
+            z-index: 2;
+            color: inherit;
+            text-decoration: none;
+            padding: 0.3rem 0;
+        }
+        .card-links a:hover { text-decoration: underline; }
+
         /* ── TECH STACK ── */
         .tech-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
             gap: 1rem;
-            margin-top: 1.5rem;
+        }
+
+        .tech-group + .tech-group { margin-top: 2rem; }
+
+        .tech-group-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.9rem;
         }
 
         .tech-item {
@@ -852,6 +876,26 @@
                             </div>
                         </a>
 
+                        <!-- PROJECT: AZURE LANDING ZONE -->
+                        <a href="https://github.com/SlyCyberLab/azure-landing-zone" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Azure Landing Zone: view on GitHub">
+                            <div class="card-thumb">
+                                <img src="assets/images/azure-landing-zone-preview.png" alt="Azure landing zone diagram showing the self-service VM request flow and the Terraform change pipeline" loading="lazy">
+                                <div class="card-thumb-placeholder" aria-hidden="true">🏗️</div>
+                                <span class="card-thumb-badge">GITHUB</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Azure Landing Zone</h3>
+                                <p class="card-desc">Hub-and-spoke Azure foundation built and changed only through Terraform and GitHub Actions. OIDC login with no stored Azure credentials, Azure Policy guardrails, private endpoints, and read-only managed identities. The pipeline rebuilt all 35 resources in about 5 minutes. VMs are requested by form, approved by a reviewer, and proposed for removal when they expire.</p>
+                                <div class="card-tags" aria-label="Technologies used">
+                                    <span class="tech-tag">Terraform</span>
+                                    <span class="tech-tag">GitHub Actions</span>
+                                    <span class="tech-tag">Azure Policy</span>
+                                    <span class="tech-tag">Managed Identity</span>
+                                </div>
+                                <div class="card-footer" aria-hidden="true">↗ github.com/SlyCyberLab/azure-landing-zone</div>
+                            </div>
+                        </a>
+
                         <!-- PROJECT: IDENTITY LIFECYCLE AUTOMATION -->
                         <a href="https://blog.slytech.us/blog/identity-automation/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Identity Lifecycle Automation: read blog post">
                             <div class="card-thumb">
@@ -869,6 +913,26 @@
                                     <span class="tech-tag">Active Directory</span>
                                 </div>
                                 <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/identity-automation</div>
+                            </div>
+                        </a>
+
+                        <!-- PROJECT: AZURE GOVERNANCE AND MONITORING -->
+                        <a href="https://blog.slytech.us/blog/cloud-governance-terraform-policy-workbooks/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Azure Governance and Monitoring with Terraform: read blog post">
+                            <div class="card-thumb">
+                                <img src="assets/images/azure-monitor-preview.png" alt="Azure Monitor workbook querying Entra ID audit logs from a Log Analytics workspace with KQL" loading="lazy">
+                                <div class="card-thumb-placeholder" aria-hidden="true">📈</div>
+                                <span class="card-thumb-badge">BLOG POST</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Azure Governance &amp; Monitoring with Terraform</h3>
+                                <p class="card-desc">Terraform provisions the network and NSG rules, Azure Policy blocks untagged resources at deploy time, and Entra ID audit and sign-in logs stream to Log Analytics. KQL queries feed an Azure Monitor workbook that shows identity activity across the tenant.</p>
+                                <div class="card-tags" aria-label="Technologies used">
+                                    <span class="tech-tag">Terraform</span>
+                                    <span class="tech-tag">Azure Monitor</span>
+                                    <span class="tech-tag">Azure Policy</span>
+                                    <span class="tech-tag">KQL</span>
+                                </div>
+                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/cloud-governance-terraform-policy-workbooks</div>
                             </div>
                         </a>
 
@@ -892,68 +956,8 @@
                             </div>
                         </a>
 
-                        <!-- PROJECT: AI TRIAGE -->
-                        <a href="https://blog.slytech.us/blog/splunk-ai-triage/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="AI-Assisted SOC Triage Tool: read blog post">
-                            <div class="card-thumb">
-                                <img src="assets/images/ai-triage-preview.png" alt="Terminal output showing AI triage report with CRITICAL brute force finding and MITRE ATT&amp;CK T1110.001 mapping" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">🤖</div>
-                                <span class="card-thumb-badge">GITHUB + BLOG</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">AI-Assisted SOC Triage Tool</h3>
-                                <p class="card-desc">Python tool combining Splunk REST API and Anthropic API. Detected four attack patterns including T1110.001 brute force and T1087 account enumeration automatically from real lab data.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">Python</span>
-                                    <span class="tech-tag">Splunk API</span>
-                                    <span class="tech-tag">Anthropic API</span>
-                                    <span class="tech-tag">MITRE ATT&amp;CK</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ github.com/SlyCyberLab/slytech-ai-labs</div>
-                            </div>
-                        </a>
-
-                        <!-- PROJECT: SPLUNK SIEM -->
-                        <a href="https://blog.slytech.us/blog/splunk-lab-1/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Splunk SIEM Engineering Lab: read blog post">
-                            <div class="card-thumb">
-                                <img src="assets/images/splunk-lab-preview.png" alt="Splunk web UI showing correlation search results with Windows Security events from dc01" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">📊</div>
-                                <span class="card-thumb-badge">BLOG POST</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Splunk SIEM Engineering Lab</h3>
-                                <p class="card-desc">3-part series: Universal Forwarder deployment, SPL correlation searches, CIM normalization, and MITRE ATT&amp;CK detection rules with Security Essentials.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">Splunk</span>
-                                    <span class="tech-tag">SPL</span>
-                                    <span class="tech-tag">Detection Engineering</span>
-                                    <span class="tech-tag">Proxmox</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/splunk-lab-1</div>
-                            </div>
-                        </a>
-
-                        <!-- PROJECT: NIST CSF -->
-                        <a href="https://blog.slytech.us/blog/compliance-lab-1/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="NIST CSF 2.0 Compliance Lab: read blog post">
-                            <div class="card-thumb">
-                                <img src="assets/images/nist-lab-preview.png" alt="OpenSCAP compliance scan results showing remediation progress from 70.9% to 78.12% on RHEL baseline" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">📋</div>
-                                <span class="card-thumb-badge">BLOG POST</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">NIST CSF 2.0 Compliance Lab</h3>
-                                <p class="card-desc">Full compliance lifecycle on Proxmox: pfSense VLAN segmentation, Wazuh SIEM, OpenSCAP remediation, GPO hardening, and live attack simulation.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">NIST CSF 2.0</span>
-                                    <span class="tech-tag">Wazuh</span>
-                                    <span class="tech-tag">OpenSCAP</span>
-                                    <span class="tech-tag">pfSense</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/compliance-lab-1</div>
-                            </div>
-                        </a>
-
                         <!-- PROJECT: AZURE SOC / SENTINEL HONEYPOT -->
-                        <a href="https://blog.slytech.us/blog/sentinel-honeypot/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Azure Sentinel Honeypot SOC Lab: read blog post">
+                        <a href="https://blog.slytech.us/blog/sentinel-honeypot/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Microsoft Sentinel Honeypot SOC Lab: read blog post">
                             <div class="card-thumb">
                                 <img src="assets/images/azure-soc-preview.png" alt="Microsoft Sentinel dashboard showing incident map with attack origins and KQL detection query results" loading="lazy">
                                 <div class="card-thumb-placeholder" aria-hidden="true">🛡️</div>
@@ -963,32 +967,12 @@
                                 <h3 class="card-title">Azure SOC Operations Center</h3>
                                 <p class="card-desc">Microsoft Sentinel with custom KQL detection queries and automated incident response. Honeypot captured 6,000+ live attack attempts mapped to MITRE ATT&amp;CK.</p>
                                 <div class="card-tags">
-                                    <span class="tech-tag">Azure Sentinel</span>
+                                    <span class="tech-tag">Microsoft Sentinel</span>
                                     <span class="tech-tag">KQL</span>
                                     <span class="tech-tag">Log Analytics</span>
                                     <span class="tech-tag">SIEM</span>
                                 </div>
                                 <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/sentinel-honeypot</div>
-                            </div>
-                        </a>
-
-                        <!-- PROJECT: WAZUH -->
-                        <a href="https://blog.slytech.us/blog/wazuh-siem-setup/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Wazuh SIEM Homelab: read blog post">
-                            <div class="card-thumb">
-                                <img src="assets/images/wazuh-lab-preview.png" alt="Wazuh Dashboard showing agent alerts and active response events" loading="lazy">
-                                <div class="card-thumb-placeholder" aria-hidden="true">🔎</div>
-                                <span class="card-thumb-badge">BLOG POST</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Wazuh SIEM Homelab</h3>
-                                <p class="card-desc">Deployed Wazuh on Ubuntu with agents on Windows and Linux endpoints. Configured custom detection rules, active response, and GPO hardening on the slytech.us domain.</p>
-                                <div class="card-tags">
-                                    <span class="tech-tag">Wazuh</span>
-                                    <span class="tech-tag">Proxmox</span>
-                                    <span class="tech-tag">Active Directory</span>
-                                    <span class="tech-tag">SIEM</span>
-                                </div>
-                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/wazuh-siem-setup</div>
                             </div>
                         </a>
 
@@ -1012,11 +996,98 @@
                             </div>
                         </a>
 
+                        <!-- PROJECT: AI TRIAGE -->
+                        <article class="project-card">
+                            <div class="card-thumb">
+                                <img src="assets/images/ai-triage-preview.png" alt="Terminal output showing AI triage report with CRITICAL brute force finding and MITRE ATT&amp;CK T1110.001 mapping" loading="lazy">
+                                <div class="card-thumb-placeholder" aria-hidden="true">🤖</div>
+                                <span class="card-thumb-badge">GITHUB + BLOG</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title"><a href="https://blog.slytech.us/blog/splunk-ai-triage/" class="card-main-link" target="_blank" rel="noopener noreferrer">AI-Assisted SOC Triage Tool</a></h3>
+                                <p class="card-desc">Python tool combining Splunk REST API and Anthropic API. Detected four attack patterns including T1110.001 brute force and T1087 account enumeration automatically from real lab data.</p>
+                                <div class="card-tags">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">Splunk API</span>
+                                    <span class="tech-tag">Anthropic API</span>
+                                    <span class="tech-tag">MITRE ATT&amp;CK</span>
+                                </div>
+                                <div class="card-footer card-links">
+                                    <a href="https://blog.slytech.us/blog/splunk-ai-triage/" target="_blank" rel="noopener noreferrer" aria-label="AI-Assisted SOC Triage Tool: read blog post">↗ Blog post</a>
+                                    <a href="https://github.com/SlyCyberLab/slytech-ai-labs" target="_blank" rel="noopener noreferrer" aria-label="AI-Assisted SOC Triage Tool: view on GitHub">↗ GitHub repo</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- PROJECT: SPLUNK SIEM -->
+                        <article class="project-card">
+                            <div class="card-thumb">
+                                <img src="assets/images/splunk-lab-preview.png" alt="Splunk web UI showing correlation search results with Windows Security events from dc01" loading="lazy">
+                                <div class="card-thumb-placeholder" aria-hidden="true">📊</div>
+                                <span class="card-thumb-badge">BLOG SERIES</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title"><a href="https://blog.slytech.us/blog/splunk-lab-1/" class="card-main-link" target="_blank" rel="noopener noreferrer">Splunk SIEM Engineering Lab</a></h3>
+                                <p class="card-desc">3-part series: Universal Forwarder deployment, SPL correlation searches, CIM normalization, and MITRE ATT&amp;CK detection rules with Security Essentials.</p>
+                                <div class="card-tags">
+                                    <span class="tech-tag">Splunk</span>
+                                    <span class="tech-tag">SPL</span>
+                                    <span class="tech-tag">Detection Engineering</span>
+                                    <span class="tech-tag">Proxmox</span>
+                                </div>
+                                <div class="card-footer card-links">
+                                    <a href="https://blog.slytech.us/blog/splunk-lab-1/" target="_blank" rel="noopener noreferrer" aria-label="Splunk SIEM Engineering Lab: read part 1">↗ Part 1</a>
+                                    <a href="https://blog.slytech.us/blog/splunk-lab-2/" target="_blank" rel="noopener noreferrer" aria-label="Splunk SIEM Engineering Lab: read part 2">↗ Part 2</a>
+                                    <a href="https://blog.slytech.us/blog/splunk-lab-3/" target="_blank" rel="noopener noreferrer" aria-label="Splunk SIEM Engineering Lab: read part 3">↗ Part 3</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- PROJECT: NIST CSF -->
+                        <a href="https://blog.slytech.us/blog/compliance-lab-1/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="NIST CSF 2.0 Compliance Lab: read blog post">
+                            <div class="card-thumb">
+                                <img src="assets/images/nist-lab-preview.png" alt="OpenSCAP compliance scan results showing remediation progress from 70.9% to 78.12% on RHEL baseline" loading="lazy">
+                                <div class="card-thumb-placeholder" aria-hidden="true">📋</div>
+                                <span class="card-thumb-badge">BLOG POST</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">NIST CSF 2.0 Compliance Lab</h3>
+                                <p class="card-desc">Full compliance lifecycle on Proxmox: pfSense VLAN segmentation, Wazuh SIEM, OpenSCAP remediation, GPO hardening, and live attack simulation.</p>
+                                <div class="card-tags">
+                                    <span class="tech-tag">NIST CSF 2.0</span>
+                                    <span class="tech-tag">Wazuh</span>
+                                    <span class="tech-tag">OpenSCAP</span>
+                                    <span class="tech-tag">pfSense</span>
+                                </div>
+                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/compliance-lab-1</div>
+                            </div>
+                        </a>
+
+                        <!-- PROJECT: WAZUH -->
+                        <a href="https://blog.slytech.us/blog/wazuh-siem-setup/" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="Wazuh SIEM Homelab: read blog post">
+                            <div class="card-thumb">
+                                <img src="assets/images/wazuh-lab-preview.png" alt="Wazuh Dashboard showing agent alerts and active response events" loading="lazy">
+                                <div class="card-thumb-placeholder" aria-hidden="true">🔎</div>
+                                <span class="card-thumb-badge">BLOG POST</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">Wazuh SIEM Homelab</h3>
+                                <p class="card-desc">Deployed Wazuh on Ubuntu with agents on Windows and Linux endpoints. Configured custom detection rules, active response, and GPO hardening on the slytech.us domain.</p>
+                                <div class="card-tags">
+                                    <span class="tech-tag">Wazuh</span>
+                                    <span class="tech-tag">Proxmox</span>
+                                    <span class="tech-tag">Active Directory</span>
+                                    <span class="tech-tag">SIEM</span>
+                                </div>
+                                <div class="card-footer" aria-hidden="true">↗ blog.slytech.us/blog/wazuh-siem-setup</div>
+                            </div>
+                        </a>
+
                     </div>
 
                     <div style="text-align: center; margin-top: 2.5rem;">
                         <p style="color: var(--text-dim); margin-bottom: 1.25rem; font-size: 0.95rem;">
-                            All projects documented with build notes, troubleshooting, and real lab data at blog.slytech.us
+                            Projects documented with build notes, troubleshooting, and real lab data on GitHub and blog.slytech.us
                         </p>
                         <div style="display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap;">
                             <a href="https://github.com/SlyCyberLab?tab=repositories" class="cta-btn cta-secondary" target="_blank" rel="noopener noreferrer">GitHub Repos →</a>
@@ -1046,9 +1117,13 @@
                             🖥️ Systems Administrator | ☁️ Azure | 🔐 Identity &amp; Access | ⚙️ Automation | 🛡️ Security Operations | 🐧 Linux
                         </div>           
                         <div class="terminal-line terminal-output"
-                             data-text="Four years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.">
-                            Four years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.
+                             data-text="4+ years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.">
+                            4+ years in IT. Started on the help desk, grew into a systems administrator role managing infrastructure, security, and IAM across hybrid Windows and Linux estates.
                         </div>        
+                        <div class="terminal-line terminal-output"
+                             data-text="Currently working at a managed service provider (MSP), supporting client environments.">
+                            Currently working at a managed service provider (MSP), supporting client environments.
+                        </div>
                         <div class="terminal-line">
                             <span class="prompt">emsly@slytech:~$</span>
                             <span class="command"> cat mission.txt</span>
@@ -1092,47 +1167,67 @@
                         <h2 id="arsenal-heading">🛠️ Arsenal</h2>
                     </div>
             
-                    <div class="tech-grid" role="list" aria-label="Technologies and tools">
-            
-                        <!-- Infrastructure & Systems Administration -->
-                        <div class="tech-item" role="listitem">Windows Server</div>
-                        <div class="tech-item" role="listitem">Active Directory</div>
-                        <div class="tech-item" role="listitem">Linux</div>
-                        <div class="tech-item" role="listitem">Proxmox</div>
-                        <div class="tech-item" role="listitem">Docker</div>
-                        <div class="tech-item" role="listitem">pfSense</div>
-            
-                        <!-- Cloud & Microsoft Platform -->
-                        <div class="tech-item" role="listitem">Azure</div>
-                        <div class="tech-item" role="listitem">Microsoft 365</div>
-                        <div class="tech-item" role="listitem">Microsoft Entra ID</div>
-                        <div class="tech-item" role="listitem">Microsoft Intune</div>
-                        <div class="tech-item" role="listitem">Microsoft Graph API</div>
-                        <div class="tech-item" role="listitem">Conditional Access</div>
-            
-                        <!-- Security Operations -->
-                        <div class="tech-item" role="listitem">Microsoft Sentinel</div>
-                        <div class="tech-item" role="listitem">Defender for Endpoint</div>
-                        <div class="tech-item" role="listitem">Splunk</div>
-                        <div class="tech-item" role="listitem">KQL</div>
-                        <div class="tech-item" role="listitem">MITRE ATT&amp;CK</div>
-                        <div class="tech-item" role="listitem">Nessus</div>
-            
-                        <!-- Identity & Governance -->
-                        <div class="tech-item" role="listitem">Identity Governance</div>
-                        <div class="tech-item" role="listitem">Identity Lifecycle</div>
-                        <div class="tech-item" role="listitem">Access Reviews</div>
-            
-                        <!-- Automation & Development -->
-                        <div class="tech-item" role="listitem">PowerShell</div>
-                        <div class="tech-item" role="listitem">Python</div>
-                        <div class="tech-item" role="listitem">Bash</div>
-                        <div class="tech-item" role="listitem">REST APIs</div>
-            
-                        <!-- Compliance -->
-                        <div class="tech-item" role="listitem">NIST CSF 2.0</div>
-                        <div class="tech-item" role="listitem">NIST SP 800-171</div>
-                                    
+                    <!-- Groups match the ls skills/ line in the About terminal -->
+                    <div class="tech-group">
+                        <h3 class="tech-group-title" id="skills-identity-access">Identity &amp; Access</h3>
+                        <div class="tech-grid" role="list" aria-labelledby="skills-identity-access">
+                            <div class="tech-item" role="listitem">Microsoft Entra ID</div>
+                            <div class="tech-item" role="listitem">Active Directory</div>
+                            <div class="tech-item" role="listitem">Conditional Access</div>
+                            <div class="tech-item" role="listitem">Identity Governance</div>
+                            <div class="tech-item" role="listitem">Identity Lifecycle</div>
+                            <div class="tech-item" role="listitem">Access Reviews</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="tech-group-title" id="skills-azure-cloud">Azure &amp; Cloud</h3>
+                        <div class="tech-grid" role="list" aria-labelledby="skills-azure-cloud">
+                            <div class="tech-item" role="listitem">Azure</div>
+                            <div class="tech-item" role="listitem">Microsoft 365</div>
+                            <div class="tech-item" role="listitem">Microsoft Intune</div>
+                            <div class="tech-item" role="listitem">Azure Policy</div>
+                            <div class="tech-item" role="listitem">Azure Monitor</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="tech-group-title" id="skills-automation">Automation</h3>
+                        <div class="tech-grid" role="list" aria-labelledby="skills-automation">
+                            <div class="tech-item" role="listitem">Terraform</div>
+                            <div class="tech-item" role="listitem">PowerShell</div>
+                            <div class="tech-item" role="listitem">Python</div>
+                            <div class="tech-item" role="listitem">Bash</div>
+                            <div class="tech-item" role="listitem">GitHub Actions</div>
+                            <div class="tech-item" role="listitem">Microsoft Graph API</div>
+                            <div class="tech-item" role="listitem">REST APIs</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="tech-group-title" id="skills-infrastructure">Infrastructure</h3>
+                        <div class="tech-grid" role="list" aria-labelledby="skills-infrastructure">
+                            <div class="tech-item" role="listitem">Windows Server</div>
+                            <div class="tech-item" role="listitem">Linux</div>
+                            <div class="tech-item" role="listitem">Proxmox</div>
+                            <div class="tech-item" role="listitem">Docker</div>
+                            <div class="tech-item" role="listitem">pfSense</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="tech-group-title" id="skills-security-operations">Security Operations</h3>
+                        <div class="tech-grid" role="list" aria-labelledby="skills-security-operations">
+                            <div class="tech-item" role="listitem">Microsoft Sentinel</div>
+                            <div class="tech-item" role="listitem">Defender for Endpoint</div>
+                            <div class="tech-item" role="listitem">Splunk</div>
+                            <div class="tech-item" role="listitem">KQL</div>
+                            <div class="tech-item" role="listitem">MITRE ATT&amp;CK</div>
+                            <div class="tech-item" role="listitem">Nessus</div>
+                        </div>
+                    </div>
+                    <div class="tech-group">
+                        <h3 class="tech-group-title" id="skills-compliance">Compliance</h3>
+                        <div class="tech-grid" role="list" aria-labelledby="skills-compliance">
+                            <div class="tech-item" role="listitem">NIST CSF 2.0</div>
+                            <div class="tech-item" role="listitem">NIST SP 800-171</div>
+                        </div>
                     </div>
                 </div>
             </section>
